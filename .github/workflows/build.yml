@@ -24,6 +24,7 @@ jobs:
           curl -fL --retry 3 -o "libs/bits_n_tracks-3.0.4.jar" "https://cdn.modrinth.com/data/g9koB07q/versions/8PAIGbq2/bits_n_tracks-3.0.4.jar"
           curl -fL --retry 3 -o "libs/bits_n_bobs-2.3.5.jar" "https://cdn.modrinth.com/data/T8bvmqVZ/versions/g9Lmjjc5/bits_n_bobs-2.3.5.jar"
           curl -fL --retry 3 -o "libs/Catnip-NeoForge-1.21.1-0.8.54.jar" "https://maven.createmod.net/net/createmod/catnip/Catnip-NeoForge-1.21.1/0.8.54/Catnip-NeoForge-1.21.1-0.8.54.jar"
+          curl -fL --retry 3 -o "libs/ponder-neoforge-1.0.82+mc1.21.1.jar" "https://maven.createmod.net/net/createmod/ponder/ponder-neoforge/1.0.82%2Bmc1.21.1/ponder-neoforge-1.0.82%2Bmc1.21.1.jar"
           ls -la libs
 
       - name: Set up Gradle
