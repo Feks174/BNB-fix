@@ -3,7 +3,7 @@ package dev.feks.bnbfix;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import dev.qwxon.bitsntracks.access.KineticBlockEntityPhysicsAccess;
 import dev.qwxon.bitsntracks.content.BntFlangedCogwheelBlockEntity;
-import dev.qwxon.bitsntracks.content.kinetics.cogwheel_chain.BntBeltRefit;
+import dev.qwxon.bitsntracks.content.HiddenCogwheelBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
@@ -89,12 +89,14 @@ public final class SchematicCapture {
                 continue;
             }
             BlockEntity be = level.getBlockEntity(pos);
-            if (!(be instanceof BntFlangedCogwheelBlockEntity cog)) {
+            boolean bntWheel = be instanceof BntFlangedCogwheelBlockEntity
+                || level.getBlockState(pos).getBlock() instanceof HiddenCogwheelBlock;
+            if (!bntWheel) {
                 missing++;
                 continue;
             }
             CompoundTag tag = entry.getValue().tag();
-            if (!differs(cog, tag)) {
+            if (!differs(be, tag)) {
                 skipped++;
                 continue;
             }
@@ -103,12 +105,29 @@ public final class SchematicCapture {
             if (be instanceof KineticBlockEntity kinetic) {
                 kinetic.sendData();
             }
-            BntBeltRefit.refit(level, pos);
+            refitBeltIfAvailable(level, pos);
             applied++;
         }
         if (applied > 0 || missing > 0) {
             BnbFix.LOGGER.info("[BNB-fix] restored wheel settings: applied={} skipped={} missing={}",
                 applied, skipped, missing);
+        }
+    }
+
+    /**
+     * Belt refit exists only in Bits 'n' Tracks CE (3.x); on the original mod
+     * (1.x) this is a no-op. Invoked reflectively to support both lines.
+     */
+    private static void refitBeltIfAvailable(ServerLevel level, BlockPos pos) {
+        try {
+            Class<?> refit = Class.forName(
+                "dev.qwxon.bitsntracks.content.kinetics.cogwheel_chain.BntBeltRefit", false,
+                SchematicCapture.class.getClassLoader());
+            refit.getMethod("refit", Level.class, BlockPos.class).invoke(null, level, pos);
+        } catch (ClassNotFoundException notCe) {
+            // original Bits 'n' Tracks: nothing to refit
+        } catch (Exception e) {
+            BnbFix.LOGGER.warn("[BNB-fix] belt refit failed at {}: {}", pos.toShortString(), e.toString());
         }
     }
 
@@ -121,14 +140,6 @@ public final class SchematicCapture {
             || Math.abs(access.bnt$getAlignmentOffsetZ() - tag.getFloat("BntAlignmentOffsetZ")) > 1.0E-4f) {
             return true;
         }
-        int savedRoute = tag.contains("BntTrackRouteSide") ? tag.getInt("BntTrackRouteSide") : -1;
-        if (access.bnt$getTrackRouteSide() != savedRoute) {
-            return true;
-        }
-        if (access.bnt$isHiddenByLever() != tag.getBoolean("BntHiddenByLever")) {
-            return true;
-        }
-        float savedTension = tag.contains("BntBeltTension") ? tag.getFloat("BntBeltTension") : 1.0f;
-        return Math.abs(access.bnt$getBeltTension() - savedTension) > 1.0E-3f;
+        return access.bnt$isHiddenByLever() != tag.getBoolean("BntHiddenByLever");
     }
 }

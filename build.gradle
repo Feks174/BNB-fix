@@ -34,8 +34,8 @@ neoForge {
 dependencies {
     // Create (BlockHelper, KineticBlockEntity)
     compileOnly files('libs/create-1.21.1-6.0.10.jar')
-    // Create: Bits 'n' Tracks Community Edition (target addon)
-    compileOnly files('libs/bits_n_tracks-3.0.4.jar')
+    // Create: Bits 'n' Tracks (target addon; compile against original 1.x subset — CE 3.x is a superset)
+    compileOnly files('libs/bits_n_tracks-1.0.3.1-release.jar')
     // Catnip (transitive supertypes)
     compileOnly files('libs/Catnip-NeoForge-1.21.1-0.8.54.jar')
     // Ponder (VirtualBlockEntity — transitive supertype of SmartBlockEntity)

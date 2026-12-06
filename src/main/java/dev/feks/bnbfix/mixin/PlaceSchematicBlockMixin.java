@@ -6,6 +6,7 @@ import com.simibubi.create.foundation.utility.BlockHelper;
 import dev.feks.bnbfix.BnbFix;
 import dev.feks.bnbfix.SchematicCapture;
 import dev.qwxon.bitsntracks.content.BntFlangedCogwheelBlock;
+import dev.qwxon.bitsntracks.content.HiddenCogwheelBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
@@ -19,7 +20,9 @@ public class PlaceSchematicBlockMixin {
     @WrapMethod(method = "placeSchematicBlock")
     private static void bnbfix$capture(Level world, BlockState state, BlockPos target, ItemStack stack,
                                        CompoundTag data, Operation<Void> original) {
-        if (!world.isClientSide() && state.getBlock() instanceof BntFlangedCogwheelBlock) {
+        if (!world.isClientSide()
+            && (state.getBlock() instanceof BntFlangedCogwheelBlock
+                || state.getBlock() instanceof HiddenCogwheelBlock)) {
             if (data != null) {
                 SchematicCapture.capture(world, target, data);
             } else {

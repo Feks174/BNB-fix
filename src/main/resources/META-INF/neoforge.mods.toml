@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="bnbfix"
-version="1.0.0"
+version="1.0.1"
 displayName="BNB-fix"
 authors="Feks174"
 description="Preserves Bits 'n' Tracks wheel settings (offsets, route, tension, tuning, suspension) through Create schematic save/print, schematicannon and creative paste."
@@ -36,6 +36,6 @@ config="bnbfix.mixins.json"
 [[dependencies.bnbfix]]
     modId="bits_n_tracks"
     type="required"
-    versionRange="[3.0.0,)"
+    versionRange="[1.0.0,)"
     ordering="AFTER"
     side="BOTH"
