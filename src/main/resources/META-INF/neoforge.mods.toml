@@ -3,37 +3,37 @@ loaderVersion="[1,)"
 license="MIT"
 
 [[mods]]
-modId="bnbfix"
-version="1.0.1"
-displayName="BNB-fix"
+modId="bntfix"
+version="1.0.2"
+displayName="BnT-fix"
 authors="Feks174"
 description="Preserves Bits 'n' Tracks wheel settings (offsets, route, tension, tuning, suspension) through Create schematic save/print, schematicannon and creative paste."
 
 [[mixins]]
-config="bnbfix.mixins.json"
+config="bntfix.mixins.json"
 
-[[dependencies.bnbfix]]
+[[dependencies.bntfix]]
     modId="neoforge"
     type="required"
     versionRange="[21.1.0,)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.bnbfix]]
+[[dependencies.bntfix]]
     modId="minecraft"
     type="required"
     versionRange="[1.21.1]"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.bnbfix]]
+[[dependencies.bntfix]]
     modId="create"
     type="required"
     versionRange="[6.0.0,7.0.0)"
     ordering="AFTER"
     side="BOTH"
 
-[[dependencies.bnbfix]]
+[[dependencies.bntfix]]
     modId="bits_n_tracks"
     type="required"
     versionRange="[1.0.0,)"

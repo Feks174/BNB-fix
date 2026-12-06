@@ -1,4 +1,4 @@
-package dev.feks.bnbfix.mixin;
+package dev.feks.bntfix.mixin;
 
 import com.simibubi.create.foundation.utility.BlockHelper;
 import dev.qwxon.bitsntracks.content.BntFlangedCogwheelBlock;
@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class PrepareBlockEntityDataMixin {
 
     @Inject(method = "prepareBlockEntityData", at = @At("HEAD"), cancellable = true)
-    private static void bnbfix$fullNbt(Level level, BlockState blockState, BlockEntity blockEntity,
+    private static void bntfix$fullNbt(Level level, BlockState blockState, BlockEntity blockEntity,
                                        CallbackInfoReturnable<CompoundTag> cir) {
         if (blockState != null && blockEntity != null && level != null
             && (blockState.getBlock() instanceof BntFlangedCogwheelBlock
