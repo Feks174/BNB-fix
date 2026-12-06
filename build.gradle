@@ -1,0 +1,43 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = project.mod_version
+group = project.mod_group
+
+base {
+    archivesName = project.mod_id
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    mavenCentral()
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client { client() }
+        server { server() }
+    }
+
+    mods {
+        "${project.mod_id}" { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    // Create (BlockHelper, KineticBlockEntity)
+    compileOnly files('libs/create-1.21.1-6.0.10.jar')
+    // Create: Bits 'n' Tracks Community Edition (target addon)
+    compileOnly files('libs/bits_n_tracks-3.0.4.jar')
+    // Catnip (transitive supertypes)
+    compileOnly files('libs/Catnip-NeoForge-1.21.1-0.8.54.jar')
+    // Bits 'n' Bobs (transitive supertypes: CogwheelChainBehaviour etc.)
+    compileOnly files('libs/bits_n_bobs-2.3.5.jar')
+}
