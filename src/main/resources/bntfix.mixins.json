@@ -10,7 +10,8 @@
         "PhysicsRegistrySnapshotMixin",
         "EOCraterPreserveMixin",
         "EOAsyncCraterWritesMixin",
-        "BntDebugToolsUnlockMixin"
+        "BntDebugToolsUnlockMixin",
+        "BntTuningKeyGateMixin"
     ],
     "client": [],
     "server": [],
