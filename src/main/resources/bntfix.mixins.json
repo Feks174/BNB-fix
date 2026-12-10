@@ -9,7 +9,8 @@
         "ExtendoGripDurabilityMixin",
         "PhysicsRegistrySnapshotMixin",
         "EOCraterPreserveMixin",
-        "EOAsyncCraterWritesMixin"
+        "EOAsyncCraterWritesMixin",
+        "BntDebugToolsUnlockMixin"
     ],
     "client": [],
     "server": [],
