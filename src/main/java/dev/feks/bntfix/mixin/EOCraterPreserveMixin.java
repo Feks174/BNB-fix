@@ -41,7 +41,7 @@ public class EOCraterPreserveMixin {
     @Inject(method = "onExplosion", at = @At("HEAD"), require = 0)
     private void bntfix$snapshotSubLevelBlocks(ServerLevel level, Explosion explosion, List<BlockPos> affectedBlocks, CallbackInfo ci) {
         try {
-            if (affectedBlocks.isEmpty() || !SableCompat.sableLoaded()) {
+            if (affectedBlocks.isEmpty()) {
                 return;
             }
             bntfix$subLevelPositions.clear();
