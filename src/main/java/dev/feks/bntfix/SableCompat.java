@@ -1,19 +1,50 @@
 package dev.feks.bntfix;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
+
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 
 /**
  * Compatibility bridge to Sable (physical sub-levels / plots).
- * All calls are guarded so the mod works fine without Sable installed.
+ * Uses reflection so we do not need Sable's companion classes at compile time;
+ * everything is guarded, so the mod works fine without Sable installed.
  */
 public final class SableCompat {
     private SableCompat() {
     }
 
-    public static boolean sableLoaded() {
-        return ModList.get().isLoaded("sable");
+    private static volatile boolean sablePresent = false;
+    private static volatile boolean initTried = false;
+    private static volatile Object sableHelper;
+    private static volatile Method getContaining;
+
+    private static synchronized void init() {
+        if (initTried) {
+            return;
+        }
+        initTried = true;
+        try {
+            if (!ModList.get().isLoaded("sable")) {
+                return;
+            }
+            Class<?> sable = Class.forName("dev.ryanhcode.sable.Sable");
+            Field helperField = sable.getField("HELPER");
+            Object helper = helperField.get(null);
+            if (helper == null) {
+                return;
+            }
+            Method m = helper.getClass().getMethod("getContaining", Level.class, Vec3i.class);
+            sableHelper = helper;
+            getContaining = m;
+            sablePresent = true;
+        } catch (Throwable t) {
+            sablePresent = false;
+        }
     }
 
     /**
@@ -22,11 +53,14 @@ public final class SableCompat {
      * chunks of the same ServerLevel).
      */
     public static boolean isInSubLevelPlot(ServerLevel level, BlockPos pos) {
-        if (!sableLoaded()) {
+        if (!initTried) {
+            init();
+        }
+        if (!sablePresent || getContaining == null || sableHelper == null) {
             return false;
         }
         try {
-            return dev.ryanhcode.sable.Sable.HELPER.getContaining(level, pos) != null;
+            return getContaining.invoke(sableHelper, level, pos) != null;
         } catch (Throwable t) {
             return false;
         }

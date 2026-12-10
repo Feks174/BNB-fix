@@ -36,8 +36,9 @@ public class EOAsyncCraterWritesMixin {
      */
     @Redirect(method = "applyBatch",
             at = @At(value = "INVOKE",
-                    target = "Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;get()Ljava/lang/Object;"),
-            ordinal = 0, require = 0)
+                    target = "Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;get()Ljava/lang/Object;",
+                    ordinal = 0),
+            require = 0)
     private Object bntfix$noDirectChunkWrites(ModConfigSpec.BooleanValue config) {
         return Boolean.FALSE;
     }
