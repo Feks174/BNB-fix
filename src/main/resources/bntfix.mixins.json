@@ -6,7 +6,8 @@
     "mixins": [
         "PrepareBlockEntityDataMixin",
         "PlaceSchematicBlockMixin",
-        "ExtendoGripDurabilityMixin"
+        "ExtendoGripDurabilityMixin",
+        "PhysicsRegistrySnapshotMixin"
     ],
     "client": [],
     "server": [],
