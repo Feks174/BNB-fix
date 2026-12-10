@@ -7,7 +7,9 @@
         "PrepareBlockEntityDataMixin",
         "PlaceSchematicBlockMixin",
         "ExtendoGripDurabilityMixin",
-        "PhysicsRegistrySnapshotMixin"
+        "PhysicsRegistrySnapshotMixin",
+        "EOCraterPreserveMixin",
+        "EOAsyncCraterWritesMixin"
     ],
     "client": [],
     "server": [],
