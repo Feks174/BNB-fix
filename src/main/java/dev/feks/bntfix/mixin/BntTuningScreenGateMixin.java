@@ -60,7 +60,7 @@ public class BntTuningScreenGateMixin {
     @Unique
     private static void bntfix$lock(AbstractWidget widget) {
         if (widget != null) {
-            widget.setActive(false);
+            widget.active = false;
             widget.setFocused(false);
             widget.setAlpha(0.35f);
         }
