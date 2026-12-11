@@ -90,8 +90,6 @@ public class BntTuningScreenGateMixin {
         mediumRpmBox.setValue(bntfix$fmt(3.1));
         largeRpmBox.setValue(bntfix$fmt(7.0));
         baseSuspensionStrengthBox.setValue(bntfix$fmt(2.0));
-        cogwheelMaxImpulseBox.setValue(bntfix$fmt(0.0));
-        trackMaxImpulseBox.setValue(bntfix$fmt(1.0));
     }
 
     @Inject(method = "init", at = @At("TAIL"), require = 0, remap = false)
@@ -105,7 +103,6 @@ public class BntTuningScreenGateMixin {
                 tinyVisualOffsetBox, smallVisualOffsetBox, mediumVisualOffsetBox, largeVisualOffsetBox,
                 tinyRpmBox, smallRpmBox, mediumRpmBox, largeRpmBox,
                 baseSuspensionStrengthBox,
-                cogwheelMaxImpulseBox, trackMaxImpulseBox,
                 cogwheelSuspensionBtn, trackSuspensionBtn,
                 showRaycastVisualsBtn, ignoreVehicleWeightBtn
         };
