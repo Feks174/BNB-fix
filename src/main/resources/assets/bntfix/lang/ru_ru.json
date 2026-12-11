@@ -1,0 +1,8 @@
+{
+  "screen.bits_n_tracks.physics_tuning.large_collision_radius": "Радиус коллизии (большие)",
+  "screen.bits_n_tracks.physics_tuning.large_vertical_offset": "Физический сдвиг по Y (большие)",
+  "screen.bits_n_tracks.physics_tuning.large_visual_vertical_offset": "Визуальный сдвиг по Y (большие)",
+  "screen.bits_n_tracks.physics_tuning.save": "Сохранить",
+  "screen.bits_n_tracks.physics_tuning.copy": "Сохранить и скопировать JSON",
+  "screen.bits_n_tracks.physics_tuning.defaults": "Загрузить дефолты"
+}

@@ -1,0 +1,8 @@
+{
+  "screen.bits_n_tracks.physics_tuning.large_collision_radius": "Large collision radius",
+  "screen.bits_n_tracks.physics_tuning.large_vertical_offset": "Large physics vertical offset",
+  "screen.bits_n_tracks.physics_tuning.large_visual_vertical_offset": "Large visual vertical offset",
+  "screen.bits_n_tracks.physics_tuning.save": "Save",
+  "screen.bits_n_tracks.physics_tuning.copy": "Save + Copy JSON",
+  "screen.bits_n_tracks.physics_tuning.defaults": "Load defaults"
+}

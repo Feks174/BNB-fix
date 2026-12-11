@@ -4,14 +4,13 @@
     "package": "dev.feks.bntfix.mixin",
     "compatibilityLevel": "JAVA_21",
     "mixins": [
-        "PrepareBlockEntityDataMixin",
-        "PlaceSchematicBlockMixin",
         "ExtendoGripDurabilityMixin",
         "PhysicsRegistrySnapshotMixin",
         "EOCraterPreserveMixin",
         "EOAsyncCraterWritesMixin",
         "BntDebugToolsUnlockMixin",
-        "BntTuningKeyGateMixin"
+        "BntTuningKeyGateMixin",
+        "BntTuningScreenGateMixin"
     ],
     "client": [],
     "server": [],
