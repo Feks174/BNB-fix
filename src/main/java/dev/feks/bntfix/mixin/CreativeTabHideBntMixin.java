@@ -1,4 +1,6 @@
 package dev.feks.bntfix.mixin;
+// (see also TracksRecipesRemoveMixin - recipes are removed programmatically,
+// because data-pack overrides lose the load-order race against the tracks mod)
 
 import dev.feks.bntfix.BntItemFilter;
 import net.minecraft.world.item.CreativeModeTab;

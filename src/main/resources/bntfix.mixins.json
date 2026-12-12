@@ -10,7 +10,8 @@
         "EOAsyncCraterWritesMixin",
         "BntDebugToolsUnlockMixin",
         "BntTuningKeyGateMixin",
-        "BntTuningScreenGateMixin"
+        "BntTuningScreenGateMixin",
+        "TracksRecipesRemoveMixin"
     ],
     "client": [
         "CreativeTabHideBntMixin"
