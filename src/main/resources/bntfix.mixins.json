@@ -13,7 +13,9 @@
         "BntTuningScreenGateMixin",
         "TracksRecipesRemoveMixin"
     ],
-    "client": [],
+    "client": [
+        "SyncedRecipesFilterMixin"
+    ],
     "server": [],
     "injectors": {
         "defaultRequire": 1
