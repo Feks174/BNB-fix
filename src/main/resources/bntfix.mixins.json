@@ -13,9 +13,7 @@
         "BntTuningScreenGateMixin",
         "TracksRecipesRemoveMixin"
     ],
-    "client": [
-        "CreativeTabHideBntMixin"
-    ],
+    "client": [],
     "server": [],
     "injectors": {
         "defaultRequire": 1
