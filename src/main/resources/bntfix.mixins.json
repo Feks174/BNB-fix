@@ -12,7 +12,8 @@
         "BntTuningKeyGateMixin",
         "BntTuningScreenGateMixin",
         "TracksRecipesRemoveMixin",
-        "BntTrackSuspensionDefaultsMixin"
+        "BntTrackSuspensionDefaultsMixin",
+        "BntDriveWeightDefaultsMixin"
     ],
     "client": [
         "SyncedRecipesFilterMixin",
