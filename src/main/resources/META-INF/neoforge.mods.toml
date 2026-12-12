@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="bntfix"
-version="1.0.21"
+version="1.0.22"
 displayName="BnT-fix"
 authors="Feks174"
 description="Compatibility fixes: Bits 'n' Tracks physics registry crash guard, Extendo Grip durability bar crash fix and Explosion Overhaul + Sable crater fixes. Works with Bits 'n' Tracks Community Edition 3.1.0 and Create: Tracks+ (whose track wheels, suspension tracks and track mounts are blocked: red icon, no recipes)."

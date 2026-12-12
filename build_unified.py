@@ -7,7 +7,7 @@ Assembles ONE jar containing all three mods:
   2. Create: Tracks+ 1.0.6b7 (already patched: broken BnT 1.0.3.1
      wheel-mount mixins removed from tracks.mixins.json by
      patch_tracks_plus.py)                                    - MIT
-  3. BnT-fix 1.0.21 (built by Gradle)                          - MIT
+  3. BnT-fix 1.0.22 (built by Gradle)                          - MIT
 
 A single FML jar may declare several [[mods]] blocks, so the merged jar gets
 one combined META-INF/neoforge.mods.toml with all three mods, all three mixin

@@ -39,7 +39,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: bntfix-1.0.21
+          name: bntfix-1.0.22
           path: build/libs/*.jar
           if-no-files-found: error
 
@@ -95,15 +95,15 @@ jobs:
 
       - name: Assemble unified jar
         run: |
-          BNTFIX_JAR=$(find artifacts/bntfix-1.0.21 -name "*.jar" | head -1)
+          BNTFIX_JAR=$(find artifacts/bntfix-1.0.22 -name "*.jar" | head -1)
           CE_JAR=$(find artifacts/bits_n_tracks-ce-3.1.0-patched -name "*.jar" | head -1)
           TP_JAR=$(find artifacts/tracks_plus-1.0.6b7-patched -name "*.jar" | head -1)
           echo "bntfix: $BNTFIX_JAR / CE: $CE_JAR / Tracks+: $TP_JAR"
-          python3 build_unified.py "$CE_JAR" "$TP_JAR" "$BNTFIX_JAR" bnt-unified-1.0.21.jar
+          python3 build_unified.py "$CE_JAR" "$TP_JAR" "$BNTFIX_JAR" bnt-unified-1.0.22.jar
 
       - name: Upload unified jar
         uses: actions/upload-artifact@v4
         with:
-          name: bnt-unified-1.0.21
-          path: bnt-unified-1.0.21.jar
+          name: bnt-unified-1.0.22
+          path: bnt-unified-1.0.22.jar
           if-no-files-found: error
