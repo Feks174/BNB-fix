@@ -45,7 +45,7 @@ public final class BlockedTracks {
     private static Set<Item> resolve() {
         Set<Item> set = Collections.newSetFromMap(new IdentityHashMap<>());
         for (var entry : BuiltInRegistries.ITEM.entrySet()) {
-            ResourceLocation id = entry.getKey();
+            ResourceLocation id = entry.getKey().location();
             if (NAMESPACE.equals(id.getNamespace()) && PATHS.contains(id.getPath())) {
                 set.add(entry.getValue());
             }
