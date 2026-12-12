@@ -11,15 +11,16 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * All Bits 'n' Tracks items/blocks except the Cog Alignment Lever
- * (the suspension tuning key) are considered "blocked": their recipes
- * are removed (data overrides), they are hidden from the creative tabs
- * and from JEI, so in survival only the suspension key is obtainable.
+ * All Tracks+ (modid "tracks") items/blocks except the Suspension Key
+ * are considered "blocked": their recipes are removed (data overrides),
+ * they are hidden from the creative tabs and from JEI, so in survival
+ * only the suspension key is obtainable. Bits 'n' Tracks itself is not
+ * touched.
  */
 public final class BntItemFilter {
 
-    private static final String TARGET_MODID = "bits_n_tracks";
-    private static final String KEEP = "cog_alignment_lever";
+    private static final String TARGET_MODID = "tracks";
+    private static final String KEEP = "suspension_key";
 
     private static volatile Set<Item> blockedCache;
 

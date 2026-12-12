@@ -11,9 +11,9 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 /**
- * Optional JEI integration: hides the blocked Bits 'n' Tracks items
- * (cogwheels, industrial belt, technical hidden cogwheels) from JEI,
- * leaving only the Cog Alignment Lever (suspension key) visible.
+ * Optional JEI integration: hides the blocked Tracks+ items
+ * (track mounts, suspension tracks, track drive wheels) from JEI,
+ * leaving only the Suspension Key visible.
  * Loads only when JEI is installed.
  */
 @JeiPlugin

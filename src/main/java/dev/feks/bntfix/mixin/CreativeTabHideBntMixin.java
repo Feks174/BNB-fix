@@ -13,9 +13,9 @@ import java.util.Collection;
 import java.util.Set;
 
 /**
- * Hides the blocked Bits 'n' Tracks items (cogwheels, belts, technical
- * hidden cogwheels) from every creative tab and the search tab, leaving
- * only the Cog Alignment Lever (suspension key) visible.
+ * Hides the blocked Tracks+ items (track mounts, suspension tracks,
+ * track drive wheels) from every creative tab and the search tab,
+ * leaving only the Suspension Key visible. Bits 'n' Tracks is untouched.
  */
 @Mixin(CreativeModeTab.class)
 public class CreativeTabHideBntMixin {
