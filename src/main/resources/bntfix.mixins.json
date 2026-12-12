@@ -11,7 +11,8 @@
         "BntDebugToolsUnlockMixin",
         "BntTuningKeyGateMixin",
         "BntTuningScreenGateMixin",
-        "TracksRecipesRemoveMixin"
+        "TracksRecipesRemoveMixin",
+        "BntTrackSuspensionDefaultsMixin"
     ],
     "client": [
         "SyncedRecipesFilterMixin",
