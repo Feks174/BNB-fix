@@ -42,3 +42,22 @@ jobs:
           name: bntfix-1.0.20
           path: build/libs/*.jar
           if-no-files-found: error
+
+  patch-bnt-ce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Bits 'n' Tracks CE 3.1.0
+        run: curl -fL --retry 3 -o bnt-ce.jar "https://cdn.modrinth.com/data/g9koB07q/versions/tLjuPKdl/bits_n_tracks-3.1.0.jar"
+
+      - name: Remove incompatible-with-Tracks+ declaration
+        run: python3 patch_bnt_ce.py bnt-ce.jar bits_n_tracks-ce-3.1.0-patched.jar
+
+      - name: Upload patched BnT CE
+        uses: actions/upload-artifact@v4
+        with:
+          name: bits_n_tracks-ce-3.1.0-patched
+          path: bits_n_tracks-ce-3.1.0-patched.jar
+          if-no-files-found: error
