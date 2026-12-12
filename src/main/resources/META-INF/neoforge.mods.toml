@@ -4,10 +4,10 @@ license="MIT"
 
 [[mods]]
 modId="bntfix"
-version="1.0.19"
+version="1.0.20"
 displayName="BnT-fix"
 authors="Feks174"
-description="Preserves Bits 'n' Tracks wheel settings (offsets, route, tension, tuning, suspension) through Create schematic save/print, schematicannon and creative paste."
+description="Compatibility fixes: Bits 'n' Tracks physics registry crash guard, Extendo Grip durability bar crash fix and Explosion Overhaul + Sable crater fixes. Works with Bits 'n' Tracks Community Edition 3.1.0 and Create: Tracks+."
 
 [[mixins]]
 config="bntfix.mixins.json"

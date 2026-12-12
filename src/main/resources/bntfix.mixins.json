@@ -7,18 +7,9 @@
         "ExtendoGripDurabilityMixin",
         "PhysicsRegistrySnapshotMixin",
         "EOCraterPreserveMixin",
-        "EOAsyncCraterWritesMixin",
-        "BntDebugToolsUnlockMixin",
-        "BntTuningKeyGateMixin",
-        "BntTuningScreenGateMixin",
-        "TracksRecipesRemoveMixin",
-        "BntTrackSuspensionDefaultsMixin",
-        "BntDriveWeightDefaultsMixin"
+        "EOAsyncCraterWritesMixin"
     ],
-    "client": [
-        "SyncedRecipesFilterMixin",
-        "BlockedItemIconMixin"
-    ],
+    "client": [],
     "server": [],
     "injectors": {
         "defaultRequire": 1
