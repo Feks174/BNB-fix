@@ -68,7 +68,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download Create: Tracks+ 1.0.6b7
+      - name: Download Create Tracks+ 1.0.6b7
         run: curl -fL --retry 3 -o tracks-plus.jar "https://cdn.modrinth.com/data/E8eHF2Yl/versions/qUDRhHla/tracks_plus-1.0.6b7.jar"
 
       - name: Remove crash-causing BnT 1.0.3.1 wheel-mount mixins
