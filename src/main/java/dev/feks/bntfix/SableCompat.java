@@ -6,6 +6,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
 
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
@@ -21,7 +23,7 @@ public final class SableCompat {
     private static volatile boolean sablePresent = false;
     private static volatile boolean initTried = false;
     private static volatile Object sableHelper;
-    private static volatile Method getContaining;
+    private static volatile MethodHandle getContaining;
 
     private static synchronized void init() {
         if (initTried) {
@@ -40,7 +42,9 @@ public final class SableCompat {
             }
             Method m = helper.getClass().getMethod("getContaining", Level.class, Vec3i.class);
             sableHelper = helper;
-            getContaining = m;
+            // MethodHandle is several times cheaper per call than Method.invoke;
+            // isInSubLevelPlot is called for every block of every explosion.
+            getContaining = MethodHandles.lookup().unreflect(m);
             sablePresent = true;
         } catch (Throwable t) {
             sablePresent = false;
@@ -56,11 +60,13 @@ public final class SableCompat {
         if (!initTried) {
             init();
         }
-        if (!sablePresent || getContaining == null || sableHelper == null) {
+        MethodHandle handle = getContaining;
+        Object helper = sableHelper;
+        if (!sablePresent || handle == null || helper == null) {
             return false;
         }
         try {
-            return getContaining.invoke(sableHelper, level, pos) != null;
+            return handle.invoke(helper, level, pos) != null;
         } catch (Throwable t) {
             return false;
         }

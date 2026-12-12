@@ -26,7 +26,7 @@ public class BlockedItemIconMixin {
             require = 0)
     private BakedModel bntfix$redSquareForBlockedItems(BakedModel original, ItemStack stack, Level level,
                                                        LivingEntity entity, int seed) {
-        if (original != null && BlockedTracks.isBlockedItem(stack.getItem())) {
+        if (original != null && !stack.isEmpty() && BlockedTracks.isBlockedItem(stack.getItem())) {
             return BntFixClient.redSquareModel();
         }
         return original;

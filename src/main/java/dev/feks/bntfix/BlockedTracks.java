@@ -4,10 +4,18 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.Set;
 
 /**
  * Tracks+ items locked down by bntfix: no crafting, red-square icon.
+ *
+ * Perf note: isBlockedItem() is called from ItemRenderer#getModel for EVERY
+ * rendered item EVERY frame (BlockedItemIconMixin). Resolving the blocked
+ * items once into an identity-keyed set turns the per-frame check into a
+ * single O(1) hash lookup with no ResourceLocation map access and no string
+ * comparisons on the hot path.
  */
 public final class BlockedTracks {
 
@@ -23,9 +31,26 @@ public final class BlockedTracks {
             "track_mount"
     );
 
+    private static volatile Set<Item> blockedItems;
+
     public static boolean isBlockedItem(Item item) {
-        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-        return NAMESPACE.equals(id.getNamespace()) && PATHS.contains(id.getPath());
+        Set<Item> set = blockedItems;
+        if (set == null) {
+            set = resolve();
+            blockedItems = set;
+        }
+        return set.contains(item);
+    }
+
+    private static Set<Item> resolve() {
+        Set<Item> set = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (var entry : BuiltInRegistries.ITEM.entrySet()) {
+            ResourceLocation id = entry.getKey();
+            if (NAMESPACE.equals(id.getNamespace()) && PATHS.contains(id.getPath())) {
+                set.add(entry.getValue());
+            }
+        }
+        return set;
     }
 
     private BlockedTracks() {

@@ -12,7 +12,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Fix for "Explosion Overhaul" (vinlanx, 0.2.3.0) + Sable interaction.
@@ -65,9 +67,12 @@ public class EOCraterPreserveMixin {
             if (bntfix$subLevelPositions.isEmpty()) {
                 return;
             }
+            // affectedBlocks can hold thousands of positions; ArrayList#contains
+            // would make the restore O(n*m) - use a HashSet for O(1) lookups.
+            Set<BlockPos> present = new HashSet<>(affectedBlocks);
             int restored = 0;
             for (BlockPos pos : bntfix$subLevelPositions) {
-                if (!affectedBlocks.contains(pos)) {
+                if (present.add(pos)) {
                     affectedBlocks.add(pos);
                     restored++;
                 }
