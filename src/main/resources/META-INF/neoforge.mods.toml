@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="bntfix"
-version="1.0.9"
+version="1.0.10"
 displayName="BnT-fix"
 authors="Feks174"
 description="Preserves Bits 'n' Tracks wheel settings (offsets, route, tension, tuning, suspension) through Create schematic save/print, schematicannon and creative paste."
@@ -51,5 +51,12 @@ config="bntfix.mixins.json"
     modId="sable"
     type="optional"
     versionRange="[2.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.bntfix]]
+    modId="jei"
+    type="optional"
+    versionRange="[19.0,)"
     ordering="AFTER"
     side="BOTH"

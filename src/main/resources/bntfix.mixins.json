@@ -12,7 +12,9 @@
         "BntTuningKeyGateMixin",
         "BntTuningScreenGateMixin"
     ],
-    "client": [],
+    "client": [
+        "CreativeTabHideBntMixin"
+    ],
     "server": [],
     "injectors": {
         "defaultRequire": 1

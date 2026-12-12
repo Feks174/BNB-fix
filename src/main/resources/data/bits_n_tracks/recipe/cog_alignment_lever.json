@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": { "item": "create:iron_sheet" },
+    "C": { "item": "create:cogwheel" },
+    "S": { "tag": "c:rods/wooden" }
+  },
+  "pattern": [ "II", "IC", " S" ],
+  "result": { "count": 1, "id": "bits_n_tracks:cog_alignment_lever" }
+}

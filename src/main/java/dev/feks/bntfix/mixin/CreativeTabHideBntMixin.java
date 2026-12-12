@@ -1,0 +1,39 @@
+package dev.feks.bntfix.mixin;
+
+import dev.feks.bntfix.BntItemFilter;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.util.Collection;
+import java.util.Set;
+
+/**
+ * Hides the blocked Bits 'n' Tracks items (cogwheels, belts, technical
+ * hidden cogwheels) from every creative tab and the search tab, leaving
+ * only the Cog Alignment Lever (suspension key) visible.
+ */
+@Mixin(CreativeModeTab.class)
+public class CreativeTabHideBntMixin {
+
+    @Shadow
+    private Collection<ItemStack> displayItems;
+
+    @Shadow
+    private Set<ItemStack> displayItemsSearchTab;
+
+    @Inject(method = "buildContents(Lnet/minecraft/world/item/CreativeModeTab$ItemDisplayParameters;)V",
+            at = @At("RETURN"))
+    private void bntfix$hideBlockedItems(CreativeModeTab.ItemDisplayParameters parameters, CallbackInfo ci) {
+        if (displayItems != null) {
+            displayItems.removeIf(BntItemFilter::isBlocked);
+        }
+        if (displayItemsSearchTab != null) {
+            displayItemsSearchTab.removeIf(BntItemFilter::isBlocked);
+        }
+    }
+}

@@ -16,6 +16,7 @@ java {
 
 repositories {
     mavenCentral()
+    maven { url = 'https://maven.blamejared.com/' }
 }
 
 neoForge {
@@ -44,4 +45,7 @@ dependencies {
     compileOnly files('libs/bits_n_bobs-2.3.5.jar')
     // Sable (physical sub-levels: plot lookup for Explosion Overhaul fix)
     compileOnly files('libs/sable-neoforge-1.21.1-2.0.6.jar')
+    // JEI API (optional runtime integration: hide blocked BnT items from JEI)
+    compileOnly 'mezz.jei:jei-1.21.1-common-api:19.64.0.455'
+    compileOnly 'mezz.jei:jei-1.21.1-neoforge-api:19.64.0.455'
 }

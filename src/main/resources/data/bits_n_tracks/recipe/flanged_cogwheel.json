@@ -1,0 +1,8 @@
+{
+  "neoforge:conditions": [ { "condition": "neoforge:false" } ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": { "X": { "item": "minecraft:stone" } },
+  "pattern": [ "X" ],
+  "result": { "count": 1, "id": "minecraft:stone" }
+}
