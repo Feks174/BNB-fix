@@ -14,7 +14,8 @@
         "TracksRecipesRemoveMixin"
     ],
     "client": [
-        "SyncedRecipesFilterMixin"
+        "SyncedRecipesFilterMixin",
+        "BlockedItemIconMixin"
     ],
     "server": [],
     "injectors": {
