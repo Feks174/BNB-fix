@@ -39,7 +39,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: bntfix-1.0.20
+          name: bntfix-1.0.21
           path: build/libs/*.jar
           if-no-files-found: error
 
@@ -79,4 +79,31 @@ jobs:
         with:
           name: tracks_plus-1.0.6b7-patched
           path: tracks_plus-1.0.6b7-patched.jar
+          if-no-files-found: error
+
+  unified:
+    needs: [build, patch-bnt-ce, patch-tracks-plus]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download built and patched jars
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Assemble unified jar
+        run: |
+          BNTFIX_JAR=$(find artifacts/bntfix-1.0.21 -name "*.jar" | head -1)
+          CE_JAR=$(find artifacts/bits_n_tracks-ce-3.1.0-patched -name "*.jar" | head -1)
+          TP_JAR=$(find artifacts/tracks_plus-1.0.6b7-patched -name "*.jar" | head -1)
+          echo "bntfix: $BNTFIX_JAR / CE: $CE_JAR / Tracks+: $TP_JAR"
+          python3 build_unified.py "$CE_JAR" "$TP_JAR" "$BNTFIX_JAR" bnt-unified-1.0.21.jar
+
+      - name: Upload unified jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: bnt-unified-1.0.21
+          path: bnt-unified-1.0.21.jar
           if-no-files-found: error

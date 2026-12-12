@@ -7,9 +7,13 @@
         "ExtendoGripDurabilityMixin",
         "PhysicsRegistrySnapshotMixin",
         "EOCraterPreserveMixin",
-        "EOAsyncCraterWritesMixin"
+        "EOAsyncCraterWritesMixin",
+        "BlockedItemIconMixin",
+        "TracksRecipesRemoveMixin"
     ],
-    "client": [],
+    "client": [
+        "SyncedRecipesFilterMixin"
+    ],
     "server": [],
     "injectors": {
         "defaultRequire": 1
