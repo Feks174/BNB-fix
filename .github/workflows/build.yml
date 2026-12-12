@@ -61,3 +61,22 @@ jobs:
           name: bits_n_tracks-ce-3.1.0-patched
           path: bits_n_tracks-ce-3.1.0-patched.jar
           if-no-files-found: error
+
+  patch-tracks-plus:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Create: Tracks+ 1.0.6b7
+        run: curl -fL --retry 3 -o tracks-plus.jar "https://cdn.modrinth.com/data/E8eHF2Yl/versions/qUDRhHla/tracks_plus-1.0.6b7.jar"
+
+      - name: Remove crash-causing BnT 1.0.3.1 wheel-mount mixins
+        run: python3 patch_tracks_plus.py tracks-plus.jar tracks_plus-1.0.6b7-patched.jar
+
+      - name: Upload patched Tracks+
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracks_plus-1.0.6b7-patched
+          path: tracks_plus-1.0.6b7-patched.jar
+          if-no-files-found: error
