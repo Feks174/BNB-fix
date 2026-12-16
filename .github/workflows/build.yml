@@ -120,9 +120,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          RUN_ID='${{ github.run_id }}'
           gh api --paginate "repos/${{ github.repository }}/actions/artifacts" \
-            --jq '.artifacts[] | select((.name | startswith("bnt-unified-") | not) or (.workflow_run.id != $run_id)) | "\(.id) \(.name)"' \
-            --arg run_id "${{ github.run_id }}" | \
+            --jq '.artifacts[] | select((.name | startswith("bnt-unified-") | not) or (.workflow_run.id != '"$RUN_ID"')) | "\(.id) \(.name)"' | \
             while read -r entry; do
               id=$(echo "$entry" | cut -d' ' -f1)
               echo "deleting artifact $entry"
