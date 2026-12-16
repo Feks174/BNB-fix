@@ -6,35 +6,47 @@ Bits 'n' Tracks Community Edition 3.1.0.
 Tracks+ ships two mixins that target the wheel-mount classes of the ORIGINAL
 Bits 'n' Tracks 1.0.3.1 / Create: Offroad suspension tuning:
 
-  - WheelMountOffsetMixin   (@ModifyConstant on sable$physicsTick spring/grip
-                             constants) - CE 3.1.0 rewrote the wheel-mount
-                             physics and already applies its own compat mixin
-                             (bits_n_tracks.mixins.json:compat.WheelMountBlockEntityMixin)
-                             to the same constants. The leftover Tracks+
-                             @ModifyConstant finds 0 targets and, because
-                             tracks.mixins.json has "defaultRequire": 1 and
-                             "required": true, that throws
-                             InjectionError: Critical injection failure while
-                             the Offroad mod loads -> game crash at startup.
   - WheelMountBlockMixin    (injects into Offroad WheelMountBlock init/state)
-                             - redundant with CE's own wheel-mount integration.
+                             - redundant with CE's own wheel-mount integration,
+                             removed here.
 
-This script removes those two entries from tracks.mixins.json. The client
+  - WheelMountOffsetMixin   is KEPT in tracks.mixins.json: the Tracks+ client
+                             renderer (AdjustableWheelMountRenderer, registered
+                             for Offroad's wheel-mount block entity) casts the
+                             block entity to WheelMountOffsetAccess, which only
+                             exists when this mixin applies. Removing it (as
+                             earlier bntfix releases did) turns every Offroad
+                             wheel-mount render into
+                             ClassCastException: WheelMountBlockEntity cannot
+                             be cast to WheelMountOffsetAccess -> game crash
+                             when a wheel comes on screen (e.g. a flipped
+                             tracked tank).
+                             Its conflicting @ModifyConstant injections on
+                             sable$physicsTick (spring 40.0 / drive 1.75 /
+                             grip -0.6) are instead removed from the CLASS:
+                             bntfix compiles a patched copy
+                             (dev.qwxon.tracks.mixin.WheelMountOffsetMixin,
+                             without the @ModifyConstant, @Pseudo by target
+                             name) and build_unified.py lets the bntfix copy
+                             override the original Tracks+ class in the
+                             merged jar.
+
+This script removes WheelMountBlockMixin from tracks.mixins.json. The client
 KineticBlockEntityRendererMixin is kept: its target (Create's
 KineticBlockEntityRenderer#renderRotatingBuffer) still exists in Create 6.0.10
 and it uses require=0, so it is safe.
 
 Tracks+ is MIT-licensed (META-INF/neoforge.mods.toml), so redistributing the
-modified jar is permitted. No code is changed - only the mixin manifest.
+modified jar is permitted. No code is changed here - only the mixin manifest.
 
 Usage: python3 patch_tracks_plus.py <input.jar> <output.jar> [mixin names...]
-       (default names: WheelMountOffsetMixin WheelMountBlockMixin)
+       (default name: WheelMountBlockMixin)
 """
 import json
 import sys
 import zipfile
 
-DEFAULT_REMOVE = ["WheelMountOffsetMixin", "WheelMountBlockMixin"]
+DEFAULT_REMOVE = ["WheelMountBlockMixin"]
 MIXIN_CONFIG = "tracks.mixins.json"
 
 

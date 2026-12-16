@@ -24,6 +24,7 @@ jobs:
           curl -fL --retry 3 -o "libs/bits_n_tracks-ce-3.1.0.jar" "https://cdn.modrinth.com/data/g9koB07q/versions/tLjuPKdl/bits_n_tracks-3.1.0.jar"
           curl -fL --retry 3 -o "libs/bits_n_bobs-2.3.5.jar" "https://cdn.modrinth.com/data/T8bvmqVZ/versions/g9Lmjjc5/bits_n_bobs-2.3.5.jar"
           curl -fL --retry 3 -o "libs/sable-neoforge-1.21.1-2.0.6.jar" "https://cdn.modrinth.com/data/T9PomCSv/versions/fg9dTRz9/sable-neoforge-1.21.1-2.0.6.jar"
+          curl -fL --retry 3 -o "libs/tracks_plus-1.0.6b7.jar" "https://cdn.modrinth.com/data/E8eHF2Yl/versions/qUDRhHla/tracks_plus-1.0.6b7.jar"
           curl -fL --retry 3 -o "libs/Catnip-NeoForge-1.21.1-0.8.54.jar" "https://maven.createmod.net/net/createmod/catnip/Catnip-NeoForge-1.21.1/0.8.54/Catnip-NeoForge-1.21.1-0.8.54.jar"
           curl -fL --retry 3 -o "libs/ponder-neoforge-1.0.82+mc1.21.1.jar" "https://maven.createmod.net/net/createmod/ponder/ponder-neoforge/1.0.82%2Bmc1.21.1/ponder-neoforge-1.0.82%2Bmc1.21.1.jar"
           ls -la libs
@@ -39,7 +40,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: bntfix-1.0.22
+          name: bntfix-1.0.23
           path: build/libs/*.jar
           if-no-files-found: error
 
@@ -71,7 +72,7 @@ jobs:
       - name: Download Create Tracks+ 1.0.6b7
         run: curl -fL --retry 3 -o tracks-plus.jar "https://cdn.modrinth.com/data/E8eHF2Yl/versions/qUDRhHla/tracks_plus-1.0.6b7.jar"
 
-      - name: Remove crash-causing BnT 1.0.3.1 wheel-mount mixins
+      - name: Remove the redundant BnT 1.0.3.1 wheel-mount block mixin
         run: python3 patch_tracks_plus.py tracks-plus.jar tracks_plus-1.0.6b7-patched.jar
 
       - name: Upload patched Tracks+
@@ -95,15 +96,15 @@ jobs:
 
       - name: Assemble unified jar
         run: |
-          BNTFIX_JAR=$(find artifacts/bntfix-1.0.22 -name "*.jar" | head -1)
+          BNTFIX_JAR=$(find artifacts/bntfix-1.0.23 -name "*.jar" | head -1)
           CE_JAR=$(find artifacts/bits_n_tracks-ce-3.1.0-patched -name "*.jar" | head -1)
           TP_JAR=$(find artifacts/tracks_plus-1.0.6b7-patched -name "*.jar" | head -1)
           echo "bntfix: $BNTFIX_JAR / CE: $CE_JAR / Tracks+: $TP_JAR"
-          python3 build_unified.py "$CE_JAR" "$TP_JAR" "$BNTFIX_JAR" bnt-unified-1.0.22.jar
+          python3 build_unified.py "$CE_JAR" "$TP_JAR" "$BNTFIX_JAR" bnt-unified-1.0.23.jar
 
       - name: Upload unified jar
         uses: actions/upload-artifact@v4
         with:
-          name: bnt-unified-1.0.22
-          path: bnt-unified-1.0.22.jar
+          name: bnt-unified-1.0.23
+          path: bnt-unified-1.0.23.jar
           if-no-files-found: error

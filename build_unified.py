@@ -4,10 +4,13 @@ Assembles ONE jar containing all three mods:
 
   1. Bits 'n' Tracks Community Edition 3.1.0 (already patched:
      type="incompatible" blocks stripped by patch_bnt_ce.py)  - GPL-3.0-only
-  2. Create: Tracks+ 1.0.6b7 (already patched: broken BnT 1.0.3.1
-     wheel-mount mixins removed from tracks.mixins.json by
-     patch_tracks_plus.py)                                    - MIT
-  3. BnT-fix 1.0.22 (built by Gradle)                          - MIT
+  2. Create: Tracks+ 1.0.6b7 (already patched: the redundant BnT 1.0.3.1
+     wheel-mount block mixin is removed from tracks.mixins.json by
+     patch_tracks_plus.py; WheelMountOffsetMixin stays and its class is
+     overridden by bntfix's patched copy below)               - MIT
+  3. BnT-fix (built by Gradle)                                 - MIT
+     class files from this jar OVERRIDE same-named class files from
+     CE/Tracks+ (used to ship the patched Tracks+ wheel-mount mixin)
 
 A single FML jar may declare several [[mods]] blocks, so the merged jar gets
 one combined META-INF/neoforge.mods.toml with all three mods, all three mixin
@@ -161,6 +164,10 @@ def main():
                 if name == TP_LOGO_RENAME[0] and label == 'Tracks+':
                     name = TP_LOGO_RENAME[1]
                 if name in entries:
+                    if label == 'bntfix' and name.endswith('.class'):
+                        entries[name] = zin.read(original_name)
+                        print('override class from bntfix:', name)
+                        continue
                     merged = merge_json_values(entries[name], zin.read(original_name))
                     if merged is not None:
                         entries[name] = merged.encode('utf-8')
