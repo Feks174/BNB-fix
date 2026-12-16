@@ -4,6 +4,10 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  actions: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -117,7 +121,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api --paginate "repos/${{ github.repository }}/actions/artifacts" \
-            --jq '.artifacts[] | select(.name | startswith("bnt-unified-") | not) | "\(.id) \(.name)"' | \
+            --jq '.artifacts[] | select((.name | startswith("bnt-unified-") | not) or (.workflow_run.id != $run_id)) | "\(.id) \(.name)"' \
+            --arg run_id "${{ github.run_id }}" | \
             while read -r entry; do
               id=$(echo "$entry" | cut -d' ' -f1)
               echo "deleting artifact $entry"
