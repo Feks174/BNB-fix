@@ -42,6 +42,7 @@ jobs:
         with:
           name: bntfix-1.0.23
           path: build/libs/*.jar
+          retention-days: 1
           if-no-files-found: error
 
   patch-bnt-ce:
@@ -61,6 +62,7 @@ jobs:
         with:
           name: bits_n_tracks-ce-3.1.0-patched
           path: bits_n_tracks-ce-3.1.0-patched.jar
+          retention-days: 1
           if-no-files-found: error
 
   patch-tracks-plus:
@@ -80,6 +82,7 @@ jobs:
         with:
           name: tracks_plus-1.0.6b7-patched
           path: tracks_plus-1.0.6b7-patched.jar
+          retention-days: 1
           if-no-files-found: error
 
   unified:
@@ -108,3 +111,15 @@ jobs:
           name: bnt-unified-1.0.23
           path: bnt-unified-1.0.23.jar
           if-no-files-found: error
+
+      - name: Delete intermediate artifacts (keep only bnt-unified-*)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts" \
+            --jq '.artifacts[] | select(.name | startswith("bnt-unified-") | not) | "\(.id) \(.name)"' | \
+            while read -r entry; do
+              id=$(echo "$entry" | cut -d' ' -f1)
+              echo "deleting artifact $entry"
+              gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" || true
+            done
