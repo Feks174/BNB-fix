@@ -3,9 +3,9 @@
 Единый jar «всё в одном», собираемый CI этого репозитория из всех фикс-модов
 Feks174 + патченных сторонних модов. Артефакты каждого запуска CI:
 
-- **`all-fix-mod-1.0.0`** — главный jar: **все моды сразу**, ставится вместо
+- **`all-fix-mod-1.0.1`** — главный jar: **все моды сразу**, ставится вместо
   отдельных фиксов;
-- `bnt-unified-1.0.23` — подмножество (только BnT CE + Tracks+ + bntfix),
+- `bnt-unified-1.0.24` — подмножество (только BnT CE + Tracks+ + bntfix),
   оставлен для совместимости;
 - промежуточные jar'ы удаляются шагом уборки автоматически.
 
@@ -25,9 +25,48 @@ Feks174 + патченных сторонних модов. Артефакты �
 | `trackstweaks` | [create-tracks-resizeble-](https://github.com/Feks174/create-tracks-resizeble-) | Изменение размера гусениц |
 | `vestcrafts` | [vesta_crafts](https://github.com/Feks174/vesta_crafts) | Контент-мод Vestalihy Crafts |
 | `cbccontraptiondamage` | [cbc-explosive-plus](https://github.com/Feks174/cbc-explosive-plus) | Урон взрывов по контрапшнам/физ-постройкам Sable, формы разрушения брони, retain-теги |
+| `allfixmod` | этот репозиторий (`src/main/java/dev/feks/allfixmod`, едет внутри jar'а bntfix) | Приравнивает урон офизиченных снарядов к снарядам из пушки (см. раздел ниже) |
 
 Лицензии сторонних частей сохраняются: CE — GPL-3.0 (патч бинарника допустим),
 Tracks+ — MIT.
+
+> Репозиторий должен называться `All_Fix_Mod` (мод тоже). Переименование
+> делается вручную: Settings → General → Repository name → `All_Fix_Mod`.
+> GitHub не меняет ссылки старого вида — `BNB-fix` продолжит работать как
+> редирект, но CI других репозиториев (`uses: Feks174/BNB-fix/...`) лучше
+> после переименования обновить на новое имя.
+
+## Фикс `allfixmod`: урон офизиченных снарядов = урон из пушки
+
+Проблема: снаряд-блок, лежащий на физическом объекте Sable (заряженные пушки
+танка/корабля, снаряды на постройке), при столкновении со скоростью > 4 бл/с
+детонирует через CBC `ShellSubLevelImpactCallback` → `ShellExplosion`
+**без всяких правил брони** (конфиг CBC
+`compat.sableFuzedProjectilesCanExplodeAsPhysicsObject`, по умолчанию `true`).
+Снаряд из пушки обязан сначала пройти
+`AbstractBigCannonProjectile#calculateBlockPenetration`, где тяжёлая и
+композитная броня его останавливает (правила `cbccontraptiondamage`). Отсюда
+эффект «фугас как физ-объект легко уничтожает блоки, которые из пушки не
+пробивает».
+
+Фикс (`ShellSubLevelImpactCallbackMixin`): в `sable$onCollision` при
+`HEAD`, если блок-партнёр столкновения (`otherHitPos`) — тяжёлая
+(hardsteel/nickel) или композитная (copmosite/composite/nethersteel/netherite)
+броня, детонация подавляется (`CollisionResult.NONE`, снаряд-блок остаётся
+целым «дохлым»). Всё остальное (обычная стальная броня SAB, не-броня) —
+ванильное поведение, как у снаряда из пушки. Правила пробития летящих
+снарядов-сущностей (в т.ч. «севших» на постройку после kick'а) обслуживает
+`CannonArmorPenetrationMixin` из `cbccontraptiondamage` — дублировать их здесь
+не нужно.
+
+Если CBC обновится и mixin перестанет применяться (в логе нет
+`InjectionError`, но поведение вернулось к старому): проверить, что класс
+`rbasamoyai.createbigcannons.compat.sable.ShellSubLevelImpactCallback` и метод
+`sable$onCollision(BlockPos, BlockPos, Vector3d, double)` ещё существуют
+(`unzip -p createbigcannons-<версия>.jar rbasamoyai/createbigcannons/compat/sable/ShellSubLevelImpactCallback.class | strings`),
+обновить URL CBC в `build.yml`, `build.gradle` (`libs/createbigcannons-...`)
+и при необходимости сигнатуру в mixin'е. `require = 0` означает, что при
+расхождении игра не упадёт — фикс просто перестанет работать.
 
 ## Как собирается
 
@@ -41,9 +80,9 @@ Tracks+ — MIT.
 4. `fix-*` (5 штук) — **переиспользуемые вызовы** CI других репозиториев
    (`uses: Feks174/<repo>/.github/workflows/build.yml@main`). Поэтому в каждом
    из пяти репозиториев в триггер `on:` добавлен `workflow_call:`.
-5. `unified` — склеивает CE + Tracks+ + bntfix → `bnt-unified-1.0.23.jar`.
+5. `unified` — склеивает CE + Tracks+ + bntfix → `bnt-unified-1.0.24.jar`.
 6. `all-fix-mod` — склеивает **все** jar'ы через `build_unified.py` →
-   `all-fix-mod-1.0.0.jar`. bntfix передаётся **последним**: его классы
+   `all-fix-mod-1.0.1.jar`. bntfix передаётся **последним**: его классы
    перекрывают одноимённые классы из CE/Tracks+.
 7. Шаг уборки удаляет все артефакты, кроме `bnt-unified-*` и `all-fix-mod-*`
    текущего запуска (нужны `permissions: actions: write`).
@@ -121,16 +160,16 @@ Tracks+), либо целевой метод переименован/исчез
 **Проверка содержимого jar без IDE:**
 
 ```bash
-unzip -l all-fix-mod-1.0.0.jar | grep WheelMountOffset   # есть ли класс
-unzip -p all-fix-mod-1.0.0.jar tracks.mixins.json        # какие mixin'ы включены
-unzip -p all-fix-mod-1.0.0.jar dev/qwxon/tracks/mixin/WheelMountOffsetMixin.class | strings | grep -c ModifyConstant
+unzip -l all-fix-mod-1.0.1.jar | grep WheelMountOffset   # есть ли класс
+unzip -p all-fix-mod-1.0.1.jar tracks.mixins.json        # какие mixin'ы включены
+unzip -p all-fix-mod-1.0.1.jar dev/qwxon/tracks/mixin/WheelMountOffsetMixin.class | strings | grep -c ModifyConstant
 ```
 
 ## Проблема 4. Обновление стороннего мода (CE / Tracks+) ломает сборку или игру
 
 1. URL и версии CE/Tracks+ зашиты в **двух местах** `build.yml`: скачивание в
    `build` (для компиляции bntfix) и в `patch-*` джобах. Меняйте синхронно.
-2. Имена артефактов (`bits_n_tracks-ce-3.1.0-patched`, `bntfix-1.0.23`, ...)
+2. Имена артефактов (`bits_n_tracks-ce-3.1.0-patched`, `bntfix-1.0.24`, ...)
    зашиты в `find artifacts/...` джобы `all-fix-mod` — при bump'е версии
    обновите и их.
 3. После обновления стороннего мода **обязательно** проверьте mixin'ы:
@@ -173,5 +212,8 @@ unzip -p all-fix-mod-1.0.0.jar dev/qwxon/tracks/mixin/WheelMountOffsetMixin.clas
 ## Версионирование
 
 - `bntfix`: `gradle.properties` (`mod_version`) + имена артефактов в `build.yml`.
+- `allfixmod`: версия задаётся в его `[[mods]]`-блоке в
+  `src/main/resources/META-INF/neoforge.mods.toml`; классы едут внутри jar'а
+  bntfix, отдельного артефакта нет.
 - `all-fix-mod`: имя jar/artifact задаётся в джобе `all-fix-mod` в `build.yml`.
 - Версии CE/Tracks+ меняются вместе с URL в `build.yml`.

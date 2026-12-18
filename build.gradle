@@ -43,8 +43,11 @@ dependencies {
     compileOnly files('libs/ponder-neoforge-1.0.82+mc1.21.1.jar')
     // Bits 'n' Bobs (transitive supertypes: CogwheelChainBehaviour etc.)
     compileOnly files('libs/bits_n_bobs-2.3.5.jar')
-    // Sable (physical sub-levels: plot lookup for Explosion Overhaul fix)
+    // Sable (physical sub-levels: plot lookup for Explosion Overhaul fix,
+    // ShellSubLevelImpactCallback API for allfixmod)
     compileOnly files('libs/sable-neoforge-1.21.1-2.0.6.jar')
+    // Create: Big Cannons (allfixmod: physicalized shell detonation rules)
+    compileOnly files('libs/createbigcannons-5.11.7+mc.1.21.1.jar')
     // Create: Tracks+ (WheelMountOffsetAccess interface for the patched Tracks+ wheel-mount mixin)
     compileOnly files('libs/tracks_plus-1.0.6b7.jar')
 }

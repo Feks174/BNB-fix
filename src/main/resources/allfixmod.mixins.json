@@ -1,0 +1,14 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "dev.feks.allfixmod.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "ShellSubLevelImpactCallbackMixin"
+    ],
+    "client": [],
+    "server": [],
+    "injectors": {
+        "defaultRequire": 0
+    }
+}

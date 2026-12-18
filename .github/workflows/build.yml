@@ -28,6 +28,7 @@ jobs:
           curl -fL --retry 3 -o "libs/bits_n_tracks-ce-3.1.0.jar" "https://cdn.modrinth.com/data/g9koB07q/versions/tLjuPKdl/bits_n_tracks-3.1.0.jar"
           curl -fL --retry 3 -o "libs/bits_n_bobs-2.3.5.jar" "https://cdn.modrinth.com/data/T8bvmqVZ/versions/g9Lmjjc5/bits_n_bobs-2.3.5.jar"
           curl -fL --retry 3 -o "libs/sable-neoforge-1.21.1-2.0.6.jar" "https://cdn.modrinth.com/data/T9PomCSv/versions/fg9dTRz9/sable-neoforge-1.21.1-2.0.6.jar"
+          curl -fL --retry 3 -o "libs/createbigcannons-5.11.7+mc.1.21.1.jar" "https://cdn.modrinth.com/data/GWp4jCJj/versions/bOiDu0LS/createbigcannons-5.11.7%2Bmc.1.21.1.jar"
           curl -fL --retry 3 -o "libs/tracks_plus-1.0.6b7.jar" "https://cdn.modrinth.com/data/E8eHF2Yl/versions/qUDRhHla/tracks_plus-1.0.6b7.jar"
           curl -fL --retry 3 -o "libs/Catnip-NeoForge-1.21.1-0.8.54.jar" "https://maven.createmod.net/net/createmod/catnip/Catnip-NeoForge-1.21.1/0.8.54/Catnip-NeoForge-1.21.1-0.8.54.jar"
           curl -fL --retry 3 -o "libs/ponder-neoforge-1.0.82+mc1.21.1.jar" "https://maven.createmod.net/net/createmod/ponder/ponder-neoforge/1.0.82%2Bmc1.21.1/ponder-neoforge-1.0.82%2Bmc1.21.1.jar"
@@ -44,7 +45,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: bntfix-1.0.23
+          name: bntfix-1.0.24
           path: build/libs/*.jar
           retention-days: 1
           if-no-files-found: error
@@ -118,17 +119,17 @@ jobs:
 
       - name: Assemble unified jar
         run: |
-          BNTFIX_JAR=$(find artifacts/bntfix-1.0.23 -name "*.jar" | head -1)
+          BNTFIX_JAR=$(find artifacts/bntfix-1.0.24 -name "*.jar" | head -1)
           CE_JAR=$(find artifacts/bits_n_tracks-ce-3.1.0-patched -name "*.jar" | head -1)
           TP_JAR=$(find artifacts/tracks_plus-1.0.6b7-patched -name "*.jar" | head -1)
           echo "bntfix: $BNTFIX_JAR / CE: $CE_JAR / Tracks+: $TP_JAR"
-          python3 build_unified.py "$CE_JAR" "$TP_JAR" "$BNTFIX_JAR" bnt-unified-1.0.23.jar
+          python3 build_unified.py "$CE_JAR" "$TP_JAR" "$BNTFIX_JAR" bnt-unified-1.0.24.jar
 
       - name: Upload unified jar
         uses: actions/upload-artifact@v4
         with:
-          name: bnt-unified-1.0.23
-          path: bnt-unified-1.0.23.jar
+          name: bnt-unified-1.0.24
+          path: bnt-unified-1.0.24.jar
           if-no-files-found: error
 
   all-fix-mod:
@@ -147,7 +148,7 @@ jobs:
         run: |
           CE_JAR=$(find artifacts/bits_n_tracks-ce-3.1.0-patched -name "*.jar" | head -1)
           TP_JAR=$(find artifacts/tracks_plus-1.0.6b7-patched -name "*.jar" | head -1)
-          BNTFIX_JAR=$(find artifacts/bntfix-1.0.23 -name "*.jar" | head -1)
+          BNTFIX_JAR=$(find artifacts/bntfix-1.0.24 -name "*.jar" | head -1)
           COPYCATS_JAR=$(find artifacts/copycatscrashfix-1.0.0 -name "*.jar" ! -name "*sources*" | head -1)
           MOUNTFIX_JAR=$(find artifacts/cbccompactmountfix-1.0.0 -name "*.jar" ! -name "*sources*" | head -1)
           TWEAKS_JAR=$(find artifacts/trackstweaks-1.2.1 -name "*.jar" ! -name "*sources*" | head -1)
@@ -157,13 +158,13 @@ jobs:
           echo "copycats=$COPYCATS_JAR / mount=$MOUNTFIX_JAR / tweaks=$TWEAKS_JAR / vest=$VEST_JAR / cbc=$CBC_JAR"
           python3 build_unified.py "$CE_JAR" "$TP_JAR" \
             "$COPYCATS_JAR" "$MOUNTFIX_JAR" "$TWEAKS_JAR" "$VEST_JAR" "$CBC_JAR" \
-            "$BNTFIX_JAR" all-fix-mod-1.0.0.jar
+            "$BNTFIX_JAR" all-fix-mod-1.0.1.jar
 
       - name: Upload all-fix-mod jar
         uses: actions/upload-artifact@v4
         with:
-          name: all-fix-mod-1.0.0
-          path: all-fix-mod-1.0.0.jar
+          name: all-fix-mod-1.0.1
+          path: all-fix-mod-1.0.1.jar
           if-no-files-found: error
 
       - name: Delete intermediate artifacts (keep only bnt-unified-* and all-fix-mod-*)
