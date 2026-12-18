@@ -89,6 +89,21 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+  fix-copycatscrashfix:
+    uses: Feks174/create-copycats-fix-1-21-1/.github/workflows/build.yml@main
+
+  fix-cbccompactmountfix:
+    uses: Feks174/creaate-big-cannons-phisic-fix/.github/workflows/build.yml@main
+
+  fix-trackstweaks:
+    uses: Feks174/create-tracks-resizeble-/.github/workflows/build.yml@main
+
+  fix-vestcrafts:
+    uses: Feks174/vesta_crafts/.github/workflows/build.yml@main
+
+  fix-cbccontraptiondamage:
+    uses: Feks174/cbc-explosive-plus/.github/workflows/build.yml@main
+
   unified:
     needs: [build, patch-bnt-ce, patch-tracks-plus]
     runs-on: ubuntu-latest
@@ -116,13 +131,48 @@ jobs:
           path: bnt-unified-1.0.23.jar
           if-no-files-found: error
 
-      - name: Delete intermediate artifacts (keep only bnt-unified-*)
+  all-fix-mod:
+    needs: [build, patch-bnt-ce, patch-tracks-plus, fix-copycatscrashfix, fix-cbccompactmountfix, fix-trackstweaks, fix-vestcrafts, fix-cbccontraptiondamage]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download built and patched jars
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Assemble all-fix-mod jar
+        run: |
+          CE_JAR=$(find artifacts/bits_n_tracks-ce-3.1.0-patched -name "*.jar" | head -1)
+          TP_JAR=$(find artifacts/tracks_plus-1.0.6b7-patched -name "*.jar" | head -1)
+          BNTFIX_JAR=$(find artifacts/bntfix-1.0.23 -name "*.jar" | head -1)
+          COPYCATS_JAR=$(find artifacts/copycatscrashfix-1.0.0 -name "*.jar" ! -name "*sources*" | head -1)
+          MOUNTFIX_JAR=$(find artifacts/cbccompactmountfix-1.0.0 -name "*.jar" ! -name "*sources*" | head -1)
+          TWEAKS_JAR=$(find artifacts/trackstweaks-1.2.1 -name "*.jar" ! -name "*sources*" | head -1)
+          VEST_JAR=$(find artifacts/vestcrafts-1.3.2 -name "*.jar" ! -name "*sources*" | head -1)
+          CBC_JAR=$(find artifacts/cbccontraptiondamage-1.18.1 -name "*.jar" ! -name "*sources*" | head -1)
+          echo "CE=$CE_JAR / TP=$TP_JAR / bntfix=$BNTFIX_JAR"
+          echo "copycats=$COPYCATS_JAR / mount=$MOUNTFIX_JAR / tweaks=$TWEAKS_JAR / vest=$VEST_JAR / cbc=$CBC_JAR"
+          python3 build_unified.py "$CE_JAR" "$TP_JAR" \
+            "$COPYCATS_JAR" "$MOUNTFIX_JAR" "$TWEAKS_JAR" "$VEST_JAR" "$CBC_JAR" \
+            "$BNTFIX_JAR" all-fix-mod-1.0.0.jar
+
+      - name: Upload all-fix-mod jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: all-fix-mod-1.0.0
+          path: all-fix-mod-1.0.0.jar
+          if-no-files-found: error
+
+      - name: Delete intermediate artifacts (keep only bnt-unified-* and all-fix-mod-*)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           RUN_ID='${{ github.run_id }}'
           gh api --paginate "repos/${{ github.repository }}/actions/artifacts" \
-            --jq '.artifacts[] | select((.name | startswith("bnt-unified-") | not) or (.workflow_run.id != '"$RUN_ID"')) | "\(.id) \(.name)"' | \
+            --jq '.artifacts[] | select(((.name | startswith("bnt-unified-") or startswith("all-fix-mod-")) | not) or (.workflow_run.id != '"$RUN_ID"')) | "\(.id) \(.name)"' | \
             while read -r entry; do
               id=$(echo "$entry" | cut -d' ' -f1)
               echo "deleting artifact $entry"
