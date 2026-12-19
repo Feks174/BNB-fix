@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.ItemTooltipEvent;
+import net.neoforged.neoforge.client.event.ItemTooltipEvent;
 
 /**
  * Tooltip for composite armor blocks and every block whose characteristics
