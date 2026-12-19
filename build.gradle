@@ -46,6 +46,8 @@ dependencies {
     // Sable (physical sub-levels: plot lookup for Explosion Overhaul fix,
     // ShellSubLevelImpactCallback API for allfixmod)
     compileOnly files('libs/sable-neoforge-1.21.1-2.0.6.jar')
+    // Sable companion math (BoundingBox3d / Pose3dc for the sub-level shell clip fix)
+    compileOnly files('libs/sable-companion-common-1.21.1-1.6.0.jar')
     // Create: Big Cannons (allfixmod: physicalized shell detonation rules)
     compileOnly files('libs/createbigcannons-5.11.7+mc.1.21.1.jar')
     // Create: Tracks+ (WheelMountOffsetAccess interface for the patched Tracks+ wheel-mount mixin)

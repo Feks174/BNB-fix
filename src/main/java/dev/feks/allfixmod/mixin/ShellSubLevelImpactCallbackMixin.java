@@ -29,13 +29,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * "as a physics object" easily wrecks blocks it could never penetrate from
  * a cannon.
  *
- * This mixin runs at HEAD of sable$onCollision: when the collision partner
- * block (otherHitPos, null when the engine reports no partner block) is heavy
- * or composite armor, the detonation is suppressed (CollisionResult.NONE, the
- * shell block survives as a dud). In every other case vanilla behavior is
- * untouched: the same guards (config, velocity, fuze type) still decide, and
- * against plain steel armor or regular blocks the shell detonates just like
- * a cannon-fired one.
+ * This mixin runs at HEAD of sable$onCollision:
+ *  - composite armor: the detonation is always suppressed
+ *    (CollisionResult.NONE, the shell block survives as a dud) - the same
+ *    block is immune to shell blasts fired from a cannon;
+ *  - heavy armor: the detonation is suppressed below
+ *    PhysicalShellArmor.HEAVY_DETONATE_VELOCITY (a shell rolling or resting
+ *    on the hull must not wreck it), and allowed above it - exactly what a
+ *    cannon-fired shell does when its fuze hits heavy armor.
+ * In every other case vanilla behavior is untouched: the same guards (config,
+ * velocity, fuze type) still decide, and against plain steel armor or regular
+ * blocks the shell detonates just like a cannon-fired one.
  *
  * require = 0: if a future CBC update renames/moves the callback, the game
  * must keep working without the fix (see README troubleshooting guide).
@@ -60,7 +64,12 @@ public class ShellSubLevelImpactCallbackMixin {
                 return;
             }
             BlockState otherState = level.getBlockState(otherHitPos);
-            if (PhysicalShellArmor.isProtected(otherState)) {
+            int tier = PhysicalShellArmor.tier(otherState);
+            if (tier == PhysicalShellArmor.TIER_COMPOSITE) {
+                cir.setReturnValue(BlockSubLevelCollisionCallback.CollisionResult.NONE);
+            } else if (tier == PhysicalShellArmor.TIER_HEAVY
+                    && impactVelocity * impactVelocity < PhysicalShellArmor.HEAVY_DETONATE_VELOCITY
+                            * PhysicalShellArmor.HEAVY_DETONATE_VELOCITY) {
                 cir.setReturnValue(BlockSubLevelCollisionCallback.CollisionResult.NONE);
             }
         } catch (Throwable t) {

@@ -4,7 +4,8 @@
     "package": "dev.feks.allfixmod.mixin",
     "compatibilityLevel": "JAVA_21",
     "mixins": [
-        "ShellSubLevelImpactCallbackMixin"
+        "ShellSubLevelImpactCallbackMixin",
+        "SubLevelClipMixin"
     ],
     "client": [],
     "server": [],
