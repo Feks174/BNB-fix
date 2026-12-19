@@ -26,7 +26,7 @@ public class SubLevelClipMixin {
                     target = "Lnet/minecraft/world/level/Level;clip(Lnet/minecraft/world/level/ClipContext;)Lnet/minecraft/world/phys/BlockHitResult;"),
             require = 0)
     private static BlockHitResult allfix$subLevelClip(BlockGetter instance, ClipContext ctx) {
-        if (ctx.getBlock() != ClipContext.Block.COLLIDER || !(instance instanceof ServerLevel level)) {
+        if (ctx.block() != ClipContext.Block.COLLIDER || !(instance instanceof ServerLevel level)) {
             return instance.clip(ctx);
         }
         try {
