@@ -150,7 +150,7 @@ jobs:
           CE_JAR=$(find artifacts/bits_n_tracks-ce-3.1.0-patched -name "*.jar" | head -1)
           TP_JAR=$(find artifacts/tracks_plus-1.0.6b7-patched -name "*.jar" | head -1)
           BNTFIX_JAR=$(find artifacts/bntfix-1.0.27 -name "*.jar" | head -1)
-          COPYCATS_JAR=$(find artifacts/copycatscrashfix-1.0.0 -name "*.jar" ! -name "*sources*" | head -1)
+          COPYCATS_JAR=$(find artifacts/copycatscrashfix-1.0.1 -name "*.jar" ! -name "*sources*" | head -1)
           MOUNTFIX_JAR=$(find artifacts/cbccompactmountfix-1.0.0 -name "*.jar" ! -name "*sources*" | head -1)
           TWEAKS_JAR=$(find artifacts/trackstweaks-1.2.1 -name "*.jar" ! -name "*sources*" | head -1)
           VEST_JAR=$(find artifacts/vestcrafts-1.3.6 -name "*.jar" ! -name "*sources*" | head -1)
