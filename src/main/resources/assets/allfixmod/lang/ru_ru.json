@@ -1,10 +1,4 @@
 {
   "message.allfixmod.composite_armor": "Хорошо защищает от фугасов",
-  "block.allfixmod.copycat_stairs_slab": "Заполняемая лестница с плитой",
-  "block.allfixmod.fillable_vertical_stairs": "Заполняемая вертикальная ступень",
-  "block.allfixmod.fillable_slope": "Заполняемый склон",
-  "block.allfixmod.fillable_panel": "Заполняемая панель",
-  "block.allfixmod.fillable_pillar": "Заполняемая колонна",
-  "block.allfixmod.fillable_post": "Заполняемый столбик",
-  "block.allfixmod.fillable_corner": "Заполняемый угол"
+  "block.allfixmod.copycat_stairs_slab": "Заполняемая лестница с плитой"
 }

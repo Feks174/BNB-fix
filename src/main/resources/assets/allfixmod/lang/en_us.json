@@ -1,10 +1,4 @@
 {
   "message.allfixmod.composite_armor": "Well protected against HE shells",
-  "block.allfixmod.copycat_stairs_slab": "Fillable Stairs with Slab",
-  "block.allfixmod.fillable_vertical_stairs": "Fillable Vertical Stairs",
-  "block.allfixmod.fillable_slope": "Fillable Slope",
-  "block.allfixmod.fillable_panel": "Fillable Panel",
-  "block.allfixmod.fillable_pillar": "Fillable Pillar",
-  "block.allfixmod.fillable_post": "Fillable Post",
-  "block.allfixmod.fillable_corner": "Fillable Corner"
+  "block.allfixmod.copycat_stairs_slab": "Fillable Stairs with Slab"
 }
