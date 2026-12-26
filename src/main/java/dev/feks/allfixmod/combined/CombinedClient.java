@@ -2,7 +2,7 @@ package dev.feks.allfixmod.combined;
 
 import com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.neoforged.neoforge.client.event.ModelEvent;
 
 import java.util.ArrayList;
@@ -15,9 +15,9 @@ import java.util.Map;
  * blockModel(...) does for Copycats' own blocks.
  * <p>
  * Subscribed through {@link CombinedClientGate} so this class is never loaded
- * when Copycats+ is absent. Block models are keyed by a plain ResourceLocation,
- * item models by a ModelResourceLocation record, so keys are matched by
- * namespace + path prefix instead of exact equality.
+ * when Copycats+ is absent. Block models are keyed by a standalone
+ * ModelResourceLocation (empty variant), item models by an "inventory" variant,
+ * so keys are matched by namespace + path instead of exact equality.
  */
 public final class CombinedClient {
 
@@ -27,18 +27,16 @@ public final class CombinedClient {
     private CombinedClient() {}
 
     public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
-        Map<ResourceLocation, BakedModel> models = event.getModels();
-        List<ResourceLocation> toWrap = new ArrayList<>();
-        for (ResourceLocation key : models.keySet()) {
+        Map<ModelResourceLocation, BakedModel> models = event.getModels();
+        List<ModelResourceLocation> toWrap = new ArrayList<>();
+        for (ModelResourceLocation key : models.keySet()) {
             if (!key.getNamespace().equals("allfixmod")) continue;
             String path = key.getPath();
-            if (path.equals(BLOCK_PATH)
-                    || path.equals(ITEM_PATH)
-                    || path.equals(ITEM_PATH + "#inventory")) {
+            if (path.equals(BLOCK_PATH) || path.equals(ITEM_PATH)) {
                 toWrap.add(key);
             }
         }
-        for (ResourceLocation key : toWrap) {
+        for (ModelResourceLocation key : toWrap) {
             BakedModel original = models.get(key);
             if (original == null) continue;
             models.put(key, CopycatModelCore.createModel(original, new StairsSlabModelCore()));

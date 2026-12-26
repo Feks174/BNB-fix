@@ -5,7 +5,6 @@ import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopyca
 import com.copycatsplus.copycats.foundation.copycat.multistate.MaterialItemStorage;
 import com.copycatsplus.copycats.foundation.copycat.multistate.WaterloggedMultiStateCopycatBlock;
 import com.google.common.collect.ImmutableMap;
-import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.schematic.requirement.SpecialBlockItemRequirement;
 import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
@@ -13,6 +12,8 @@ import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -187,7 +188,19 @@ public class CopycatStairsSlabBlock extends WaterloggedMultiStateCopycatBlock im
             return state;
         }
         BlockState material = IMultiStateCopycatBlock.getMaterial(level, pos, propertyForAppearance(state, level, pos, side));
-        return material.is(Blocks.AIR) ? AllBlocks.COPYCAT_BASE.getDefaultState() : material;
+        return material.is(Blocks.AIR) ? copycatBaseState() : material;
+    }
+
+    private static volatile BlockState copycatBaseCache;
+
+    private static BlockState copycatBaseState() {
+        BlockState cached = copycatBaseCache;
+        if (cached == null) {
+            Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("create", "copycat_base"));
+            cached = block == null ? Blocks.AIR.defaultBlockState() : block.defaultBlockState();
+            copycatBaseCache = cached;
+        }
+        return cached;
     }
 
     private String propertyForAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side) {
