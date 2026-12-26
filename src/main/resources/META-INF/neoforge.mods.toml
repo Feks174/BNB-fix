@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="bntfix"
-version="1.0.29"
+version="1.0.30"
 displayName="BnT-fix"
 authors="Feks174"
 description="Compatibility fixes: Bits 'n' Tracks physics registry crash guard, Extendo Grip durability bar crash fix and Explosion Overhaul + Sable crater fixes. Works with Bits 'n' Tracks Community Edition 3.1.0 and Create: Tracks+ (whose track wheels, suspension tracks and track mounts are blocked: red icon, no recipes)."
@@ -63,7 +63,7 @@ config="bntfix.mixins.json"
 
 [[mods]]
 modId="allfixmod"
-version="1.0.4"
+version="1.0.5"
 displayName="All Fix Mod"
 authors="Feks174"
 description="Makes projectiles in their physicalized state deal the same damage as shells fired from a cannon: fuzed shell blocks on Sable physics objects (loaded cannons of tanks/ships, shells on a contraption) no longer detonate against heavy or composite armor that a cannon-fired shell cannot penetrate. Penetration rules against armor for flying shells are handled by cbccontraptiondamage."

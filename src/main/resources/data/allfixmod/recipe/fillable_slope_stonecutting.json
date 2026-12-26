@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "copycats:copycat_base"
+  },
+  "result": {
+    "count": 1,
+    "id": "allfixmod:fillable_slope"
+  }
+}
