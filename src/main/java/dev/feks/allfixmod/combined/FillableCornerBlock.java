@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Half;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -49,7 +48,7 @@ public class FillableCornerBlock extends FillableCopycatBlock {
 
     @Override
     protected int yRot(BlockState state) {
-        return (int) state.getValue(FACING).toYRot() / 90;
+        return state.getValue(FACING).toYRot() / 90;
     }
 
     @Override

@@ -26,7 +26,7 @@ public class FillableSlopeModelCore extends FillableModelCore {
 
     @Override
     public void emitCopycatQuads(String key, BlockState state, CopycatRenderContext context, BlockState material) {
-        int facing = (int) state.getValue(FillableSlopeBlock.FACING).toYRot();
+        int facing = state.getValue(FillableSlopeBlock.FACING).toYRot();
         AssemblyTransform transform = t -> t.rotateY(facing);
         if (FillableCopycatBlock.PART_SHAPE.equals(key)) {
             CopycatSlopeModelCore.assembleSlope(context, transform, 0.0, 16.0, false);

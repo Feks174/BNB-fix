@@ -124,13 +124,13 @@ public abstract class FillableCopycatBlock extends WaterloggedMultiStateCopycatB
 
     @Override
     public String getPropertyFromInteraction(BlockState state, BlockGetter level, Vec3i hitLocation, BlockPos blockPos, Direction facing, Vec3 unscaledHit) {
-        return inBoxes(partBoxes(PART_SHAPE, state), unscaledHit) ? PART_SHAPE : PART_CAVITY;
+        return shapeHitShape(state).contains(unscaledHit.x, unscaledHit.y, unscaledHit.z) ? PART_SHAPE : PART_CAVITY;
     }
 
     @Override
     public VoxelShape getPartialFaceShape(BlockGetter level, BlockState state, String property, Direction face) {
         if (!partExists(state, property)) return Shapes.empty();
-        return faceShape(partBoxes(property, state), face);
+        return faceShape(partBoxes(part, state), face);
     }
 
     @SuppressWarnings("deprecation")
@@ -213,16 +213,8 @@ public abstract class FillableCopycatBlock extends WaterloggedMultiStateCopycatB
 
     protected abstract BlockState transformState(BlockState state, StructureTransform transform);
 
-    private static boolean inBoxes(List<int[]> boxes, Vec3 hit) {
-        double x = hit.x, y = hit.y, z = hit.z;
-        for (int[] b : boxes) {
-            if (x >= b[0] / 16.0 && x <= b[3] / 16.0
-                    && y >= b[1] / 16.0 && y <= b[4] / 16.0
-                    && z >= b[2] / 16.0 && z <= b[5] / 16.0) {
-                return true;
-            }
-        }
-        return false;
+    public VoxelShape shapeHitShape(BlockState state) {
+        return boxesShape(partBoxes(PART_SHAPE, state));
     }
 
     protected static VoxelShape boxesShape(List<int[]> boxes) {

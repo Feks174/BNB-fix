@@ -23,7 +23,7 @@ public class FillableCornerModelCore extends FillableModelCore {
 
     @Override
     public void emitCopycatQuads(String key, BlockState state, CopycatRenderContext context, BlockState material) {
-        int facing = (int) state.getValue(FillableCornerBlock.FACING).toYRot();
+        int facing = state.getValue(FillableCornerBlock.FACING).toYRot();
         boolean top = state.getValue(FillableCornerBlock.HALF) == net.minecraft.world.level.block.state.properties.Half.TOP;
         AssemblyTransform transform = t -> t.rotateY(facing).flipY(top);
         if (FillableCopycatBlock.PART_SHAPE.equals(key)) {

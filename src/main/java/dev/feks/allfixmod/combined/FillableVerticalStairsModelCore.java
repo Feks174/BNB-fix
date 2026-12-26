@@ -21,7 +21,7 @@ public class FillableVerticalStairsModelCore extends FillableModelCore {
 
     @Override
     public void emitCopycatQuads(String key, BlockState state, CopycatRenderContext context, BlockState material) {
-        int facing = (int) state.getValue(FillableVerticalStairsBlock.FACING).toYRot();
+        int facing = state.getValue(FillableVerticalStairsBlock.FACING).toYRot();
         int rot = (facing + 180) % 360;
         AssemblyTransform transform = t -> t.rotateY(rot);
         if (FillableCopycatBlock.PART_SHAPE.equals(key)) {
