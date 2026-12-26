@@ -30,8 +30,8 @@ public final class CombinedClient {
         Map<ModelResourceLocation, BakedModel> models = event.getModels();
         List<ModelResourceLocation> toWrap = new ArrayList<>();
         for (ModelResourceLocation key : models.keySet()) {
-            if (!key.getNamespace().equals("allfixmod")) continue;
-            String path = key.getPath();
+            if (!key.id().getNamespace().equals("allfixmod")) continue;
+            String path = key.id().getPath();
             if (path.equals(BLOCK_PATH) || path.equals(ITEM_PATH)) {
                 toWrap.add(key);
             }
