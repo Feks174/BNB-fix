@@ -54,7 +54,7 @@ public class FillableSlopeBlock extends FillableCopycatBlock {
 
     @Override
     protected int yRot(BlockState state) {
-        return state.getValue(FACING).toYRot() / 90;
+        return (int) state.getValue(FACING).toYRot() / 90;
     }
 
     @Override
