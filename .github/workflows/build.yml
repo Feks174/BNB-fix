@@ -47,7 +47,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: bntfix-1.0.28
+          name: bntfix-1.0.29
           path: build/libs/*.jar
           retention-days: 1
           if-no-files-found: error
@@ -121,17 +121,17 @@ jobs:
 
       - name: Assemble unified jar
         run: |
-          BNTFIX_JAR=$(find artifacts/bntfix-1.0.28 -name "*.jar" | head -1)
+          BNTFIX_JAR=$(find artifacts/bntfix-1.0.29 -name "*.jar" | head -1)
           CE_JAR=$(find artifacts/bits_n_tracks-ce-3.1.0-patched -name "*.jar" | head -1)
           TP_JAR=$(find artifacts/tracks_plus-1.0.6b7-patched -name "*.jar" | head -1)
           echo "bntfix: $BNTFIX_JAR / CE: $CE_JAR / Tracks+: $TP_JAR"
-          python3 build_unified.py "$CE_JAR" "$TP_JAR" "$BNTFIX_JAR" bnt-unified-1.0.28.jar
+          python3 build_unified.py "$CE_JAR" "$TP_JAR" "$BNTFIX_JAR" bnt-unified-1.0.29.jar
 
       - name: Upload unified jar
         uses: actions/upload-artifact@v4
         with:
-          name: bnt-unified-1.0.28
-          path: bnt-unified-1.0.28.jar
+          name: bnt-unified-1.0.29
+          path: bnt-unified-1.0.29.jar
           if-no-files-found: error
 
   all-fix-mod:
@@ -150,7 +150,7 @@ jobs:
         run: |
           CE_JAR=$(find artifacts/bits_n_tracks-ce-3.1.0-patched -name "*.jar" | head -1)
           TP_JAR=$(find artifacts/tracks_plus-1.0.6b7-patched -name "*.jar" | head -1)
-          BNTFIX_JAR=$(find artifacts/bntfix-1.0.28 -name "*.jar" | head -1)
+          BNTFIX_JAR=$(find artifacts/bntfix-1.0.29 -name "*.jar" | head -1)
           COPYCATS_JAR=$(find artifacts/copycatscrashfix-1.0.1 -name "*.jar" ! -name "*sources*" | head -1)
           MOUNTFIX_JAR=$(find artifacts/cbccompactmountfix-1.0.0 -name "*.jar" ! -name "*sources*" | head -1)
           TWEAKS_JAR=$(find artifacts/trackstweaks-1.2.1 -name "*.jar" ! -name "*sources*" | head -1)
@@ -160,13 +160,13 @@ jobs:
           echo "copycats=$COPYCATS_JAR / mount=$MOUNTFIX_JAR / tweaks=$TWEAKS_JAR / vest=$VEST_JAR / cbc=$CBC_JAR"
           python3 build_unified.py "$CE_JAR" "$TP_JAR" \
             "$COPYCATS_JAR" "$MOUNTFIX_JAR" "$TWEAKS_JAR" "$VEST_JAR" "$CBC_JAR" \
-            "$BNTFIX_JAR" all-fix-mod-1.0.6.jar
+            "$BNTFIX_JAR" all-fix-mod-1.0.7.jar
 
       - name: Upload all-fix-mod jar
         uses: actions/upload-artifact@v4
         with:
-          name: all-fix-mod-1.0.6
-          path: all-fix-mod-1.0.6.jar
+          name: all-fix-mod-1.0.7
+          path: all-fix-mod-1.0.7.jar
           if-no-files-found: error
 
       - name: Delete intermediate artifacts (keep only bnt-unified-* and all-fix-mod-*)

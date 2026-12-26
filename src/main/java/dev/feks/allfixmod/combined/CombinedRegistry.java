@@ -6,6 +6,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -20,9 +21,11 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 public final class CombinedRegistry {
 
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("allfixmod", "copycat_stairs_slab");
+    public static final ResourceLocation BE_ID = ResourceLocation.fromNamespaceAndPath("allfixmod", "copycat_stairs_slab_be");
 
     public static CopycatStairsSlabBlock BLOCK;
     public static BlockItem ITEM;
+    public static BlockEntityType<StairsSlabCopycatBlockEntity> BLOCK_ENTITY_TYPE;
 
     private CombinedRegistry() {}
 
@@ -38,6 +41,12 @@ public final class CombinedRegistry {
         event.register(Registries.ITEM, helper -> {
             ITEM = new BlockItem(BLOCK, new Item.Properties());
             helper.register(ID, ITEM);
+        });
+        event.register(Registries.BLOCK_ENTITY_TYPE, helper -> {
+            BLOCK_ENTITY_TYPE = BlockEntityType.Builder.of(
+                    (pos, state) -> new StairsSlabCopycatBlockEntity(BLOCK_ENTITY_TYPE, pos, state),
+                    BLOCK).build(null);
+            helper.register(BE_ID, BLOCK_ENTITY_TYPE);
         });
     }
 

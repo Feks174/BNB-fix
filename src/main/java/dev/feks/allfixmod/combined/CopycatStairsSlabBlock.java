@@ -217,6 +217,32 @@ public class CopycatStairsSlabBlock extends WaterloggedMultiStateCopycatBlock im
         return defaultProperty();
     }
 
+    @Override
+    public net.minecraft.world.interaction.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, net.minecraft.world.level.Level level, BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hitResult) {
+        if (!loggedInteraction && !stack.isEmpty()) {
+            loggedInteraction = true;
+            var be = getCopycatBlockEntity(level, pos);
+            dev.feks.bntfix.BntFix.LOGGER.info(
+                    "[allfixmod] combined copycat useItemOn: item={}, be={}, part={}, side={}",
+                    stack.getItem(), be != null,
+                    be == null ? "?" : getPropertyFromInteraction(state, level, pos, hitResult, true),
+                    level.isClientSide() ? "client" : "server");
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+    }
+
+    private static boolean loggedInteraction;
+
+    @Override
+    public Class<com.copycatsplus.copycats.foundation.copycat.multistate.MultiStateCopycatBlockEntity> getBlockEntityClass() {
+        return StairsSlabCopycatBlockEntity.class;
+    }
+
+    @Override
+    public net.minecraft.world.level.block.entity.BlockEntityType<? extends com.copycatsplus.copycats.foundation.copycat.multistate.MultiStateCopycatBlockEntity> getBlockEntityType() {
+        return CombinedRegistry.BLOCK_ENTITY_TYPE;
+    }
+
     private static VoxelShape computePartialFace(String property, Direction facing, Direction face) {
         if (PART_STAIRS.equals(property)) {
             if (face == facing) return FULL;
