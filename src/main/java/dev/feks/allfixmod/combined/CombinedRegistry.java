@@ -8,17 +8,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
- * Registration for the combined copycat block, on the allfixmod mod event bus.
- * Only loaded when Copycats+ is present (guarded by CombinedRegistryGate), since
- * the block class extends Copycats+ classes.
+ * Registration for the combined copycat block. Invoked from
+ * {@link CombinedRegistryGate} (which holds the actual event subscriptions) so
+ * this class is only loaded when Copycats+ is present, since the block class
+ * extends Copycats+ classes.
  */
-@EventBusSubscriber(modid = "allfixmod", bus = EventBusSubscriber.Bus.MOD)
 public final class CombinedRegistry {
 
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("allfixmod", "copycat_stairs_slab");
