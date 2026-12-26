@@ -52,6 +52,4 @@ dependencies {
     compileOnly files('libs/createbigcannons-5.11.7+mc.1.21.1.jar')
     // Create: Tracks+ (WheelMountOffsetAccess interface for the patched Tracks+ wheel-mount mixin)
     compileOnly files('libs/tracks_plus-1.0.6b7.jar')
-    // Create: Copycats+ (allfixmod: combined fillable copycat block extends the multi-state framework)
-    compileOnly files('libs/copycats-3.0.11-neoforge.jar')
 }
