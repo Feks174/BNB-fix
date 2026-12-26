@@ -218,7 +218,7 @@ public class CopycatStairsSlabBlock extends WaterloggedMultiStateCopycatBlock im
     }
 
     @Override
-    public net.minecraft.world.interaction.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, net.minecraft.world.level.Level level, BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hitResult) {
+    public net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, net.minecraft.world.level.Level level, BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hitResult) {
         if (!loggedInteraction && !stack.isEmpty()) {
             loggedInteraction = true;
             var be = getCopycatBlockEntity(level, pos);
@@ -233,9 +233,10 @@ public class CopycatStairsSlabBlock extends WaterloggedMultiStateCopycatBlock im
 
     private static boolean loggedInteraction;
 
+    @SuppressWarnings("unchecked")
     @Override
     public Class<com.copycatsplus.copycats.foundation.copycat.multistate.MultiStateCopycatBlockEntity> getBlockEntityClass() {
-        return StairsSlabCopycatBlockEntity.class;
+        return (Class) StairsSlabCopycatBlockEntity.class;
     }
 
     @Override
